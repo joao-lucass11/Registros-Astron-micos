@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BELLATRIX — Observatório Digital &amp; Arquivo Astronômico</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGAÇÃO SUPERIOR -->
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Bellatrix</div>
+        <div class="brand-sub">γ ORIONIS · ARQUIVO ASTRONÔMICO</div>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#painel">O que há no Painel</a>
+      <a href="#fluxo">Como Funciona</a>
+      <a href="#padroes">Padrões Técnicos</a>
+      <a href="#especificacoes">Sistema</a>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="brt-pill" title="Horário oficial de Brasília">
+        <span class="brt-dot"></span>
+        <span>BRASÍLIA</span>
+        <strong id="navBrtTime">--:--:--</strong>
+      </div>
+      <a href="dashboard.html" class="btn-gold">Abrir Painel →</a>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- HERO SECTION -->
+    <section class="hero-card">
+      <div>
+        <div class="hero-badge">SISTEMA DE REGISTRO &amp; CATALOGAÇÃO CELESTE</div>
+        <h1 class="hero-title">
+          Seu arquivo pessoal de <span class="gold-gradient">observação astronômica</span> em padrão científico.
+        </h1>
+        <p class="hero-desc">
+          O Bellatrix substitui anotações soltas e planilhas desorganizadas por um observatório digital completo. Ao entrar no painel, você encontra um ambiente limpo e estruturado para registrar noites de observação, catalogar astros com coordenadas equatoriais e gerenciar todo o seu equipamento óptico.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="dashboard.html" class="btn-gold">Acessar Painel do Observatório</a>
+          <a href="#painel" class="btn-dark">Ver o que você vai encontrar</a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="highlight-item">
+            <strong>Base 100% Zerada</strong>
+            <span>Nenhum dado fictício no seu histórico</span>
+          </div>
+          <div class="highlight-item">
+            <strong>Padrão J2000</strong>
+            <span>Suporte completo a RA, Dec e magnitudes</span>
+          </div>
+          <div class="highlight-item">
+            <strong>Dados Portáteis</strong>
+            <span>Exportação livre em .CSV e backup .JSON</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VITRINE VISUAL DO SISTEMA (APRESENTAÇÃO ESTÁTICA) -->
+      <aside class="preview-console">
+        <div class="console-header">
+          <span class="console-title">Telemetria de Referência</span>
+          <span class="console-status">PRONTO PARA USO</span>
+        </div>
+
+        <div class="orion-box">
+          <svg class="orion-svg" viewBox="0 0 140 140" fill="none">
+            <circle cx="70" cy="70" r="62" stroke="rgba(216, 178, 66, 0.3)" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="70" cy="70" r="38" stroke="rgba(130, 194, 255, 0.25)" stroke-width="1"/>
+            <polyline points="42,36 96,32 80,69 70,73 60,77 42,36" stroke="rgba(255,255,255,0.34)" stroke-width="1"/>
+            <polyline points="60,77 47,112 94,108 80,69" stroke="rgba(255,255,255,0.34)" stroke-width="1"/>
+            <circle cx="42" cy="36" r="2.8" fill="#d8b242"/>
+            <circle cx="60" cy="77" r="2" fill="#ffffff"/>
+            <circle cx="70" cy="73" r="2.2" fill="#ffffff"/>
+            <circle cx="80" cy="69" r="2" fill="#ffffff"/>
+            <circle cx="47" cy="112" r="2" fill="#ffffff"/>
+            <circle cx="94" cy="108" r="3" fill="#82c2ff"/>
+            <circle cx="96" cy="32" r="8.5" stroke="#fae49c" stroke-width="1.2"/>
+            <circle cx="96" cy="32" r="3.6" fill="#fae49c"/>
+          </svg>
+          <div class="orion-info">
+            <h3>Bellatrix (γ Orionis)</h3>
+            <p>Gigante azul de classe B2 III localizada no ombro ocidental de Órion — inspiração e referência do projeto.</p>
+            <div class="orion-coords">RA 05h 25m 07.9s · Dec +06° 20′ 59″</div>
+          </div>
+        </div>
+
+        <div class="console-time-box">
+          <div class="time-col">
+            <span>Horário de Brasília (BRT)</span>
+            <strong id="heroBrtTime">--:--:--</strong>
+          </div>
+          <div class="time-col" style="text-align: right;">
+            <span>Data Local (Brasília)</span>
+            <strong id="heroBrtDate">--/--/----</strong>
+          </div>
+        </div>
+
+        <div class="console-tags">
+          <span class="console-tag">6 Módulos Integrados</span>
+          <span class="console-tag">Escala Bortle &amp; Seeing</span>
+          <span class="console-tag">Calculadora Óptica</span>
+          <span class="console-tag">Messier · NGC · IC</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SEÇÃO 1: O QUE O USUÁRIO VAI ENCONTRAR NO PAINEL -->
+    <section class="section-block" id="painel">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">POR DENTRO DO BELLATRIX</span>
+          <h2 class="section-title">O que você vai encontrar ao entrar no painel</h2>
+        </div>
+        <p class="section-subtitle">
+          Toda a operação do sistema foi reunida em seis módulos internos integrados dentro do dashboard, permitindo gerenciar desde o cadastro do seu telescópio até a exportação do catálogo completo.
+        </p>
+      </div>
+
+      <div class="modules-grid">
+        <article class="module-card">
+          <div class="module-top">
+            <div class="module-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <span class="module-index">MÓDULO 01</span>
+          </div>
+          <h3>Visão Geral do Observatório</h3>
+          <p>
+            Resumo limpo do seu histórico real: total de noites registradas, horas acumuladas de observação, astros catalogados e constelações já cobertas por você.
+          </p>
+          <ul class="module-points">
+            <li>Indicadores zerados até o seu primeiro registro</li>
+            <li>Linha do tempo das últimas sessões realizadas</li>
+            <li>Acesso direto aos atalhos de novo registro</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-top">
+            <div class="module-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </div>
+            <span class="module-index">MÓDULO 02</span>
+          </div>
+          <h3>Diário de Sessões Noturnas</h3>
+          <p>
+            Formulário estruturado para documentar cada saída de campo com horário oficial de Brasília, duração da observação, condições atmosféricas e notas técnicas.
+          </p>
+          <ul class="module-points">
+            <li>Classificação Bortle (1–9), Seeing (1–5) e fase lunar</li>
+            <li>Separação entre observação visual e astrofotografia</li>
+            <li>Campo para dados de captura (ISO, ganho, exposição)</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-top">
+            <div class="module-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <span class="module-index">MÓDULO 03</span>
+          </div>
+          <h3>Catálogo Astrométrico (RA / Dec)</h3>
+          <p>
+            Seu banco pessoal de objetos celestes observados ou fotografados, organizado por código oficial, classe física, constelação e posição na esfera celeste.
+          </p>
+          <ul class="module-points">
+            <li>Compatível com Messier, NGC, IC, Sistema Solar e Cometas</li>
+            <li>Registro de Ascensão Reta (RA), Declinação (Dec) e magnitude</li>
+            <li>Status de acompanhamento: Observado, Fotografado ou Revisão</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-top">
+            <div class="module-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+            </div>
+            <span class="module-index">MÓDULO 04</span>
+          </div>
+          <h3>Instrumentação &amp; Calculadora Óptica</h3>
+          <p>
+            Cadastre seus telescópios, binóculos, oculares, filtros e câmeras uma única vez para selecioná-los rapidamente em qualquer sessão futura.
+          </p>
+          <ul class="module-points">
+            <li>Cálculo automático de razão focal (f/) do tubo óptico</li>
+            <li>Cálculo instantâneo de ampliação (x) por ocular</li>
+            <li>Controle de filtros estreitos (UHC, OIII, lunar, solar)</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-top">
+            <div class="module-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <span class="module-index">MÓDULO 05</span>
+          </div>
+          <h3>Sítios de Observação</h3>
+          <p>
+            Mapeie os locais onde você costuma observar — do quintal de casa a mirantes rurais — mantendo altitude, coordenadas geográficas e qualidade habitual do céu.
+          </p>
+          <ul class="module-points">
+            <li>Latitude, longitude e altitude em metros</li>
+            <li>Índice Bortle padrão salvo por localidade</li>
+            <li>Preenchimento automático ao abrir nova sessão</li>
+          </ul>
+        </article>
+
+        <article class="module-card">
+          <div class="module-top">
+            <div class="module-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <span class="module-index">MÓDULO 06</span>
+          </div>
+          <h3>Perfil, Backup &amp; Exportação</h3>
+          <p>
+            Seus registros nunca ficam presos dentro da ferramenta. Configure sua identificação de observador(a) e leve seus dados para fora quando quiser.
+          </p>
+          <ul class="module-points">
+            <li>Exportação limpa em planilha .CSV para Excel/Calc</li>
+            <li>Backup e restauração integral da base em .JSON</li>
+            <li>Perfil editável com observatório e código IAU opcional</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: FLUXO DE UTILIZAÇÃO -->
+    <section class="section-block" id="fluxo">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">COMO FUNCIONA NA PRÁTICA</span>
+          <h2 class="section-title">Quatro passos da preparação ao arquivo final</h2>
+        </div>
+        <p class="section-subtitle">
+          O painel foi desenhado para não atrapalhar sua rotina sob o céu: você configura sua base uma vez e passa a registrar sessões em poucos segundos.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-badge">01</div>
+          <h3>Cadastre seu Setup</h3>
+          <p>Informe a abertura e a distância focal dos seus telescópios, binóculos, oculares e filtros no módulo de instrumentação.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-badge">02</div>
+          <h3>Salve seus Locais</h3>
+          <p>Adicione seus sítios de observação com altitude e classificação Bortle habitual para não redigitar dados a cada noite.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-badge">03</div>
+          <h3>Registre a Observação</h3>
+          <p>Escolha o objeto observado, marque a turbulência do céu (Seeing), a fase da Lua e descreva os detalhes vistos na ocular ou capturados.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-badge">04</div>
+          <h3>Consulte &amp; Exporte</h3>
+          <p>Pesquise seu catálogo pessoal por constelação ou tipo de astro e gere backups em .JSON ou planilhas .CSV a qualquer momento.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: PADRÕES TÉCNICOS INTEGRADOS -->
+    <section class="section-block" id="padroes">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">RIGOR OBSERVACIONAL</span>
+          <h2 class="section-title">Padrões técnicos suportados pelo sistema</h2>
+        </div>
+        <p class="section-subtitle">
+          Os campos do Bellatrix seguem convenções reais da astronomia amadora avançada e da documentação de observatórios.
+        </p>
+      </div>
+
+      <div class="specs-grid">
+        <article class="spec-card">
+          <div class="spec-head">
+            <h3>Escala de Poluição Luminosa (Bortle)</h3>
+            <span class="spec-code">CLASSE 1 A 9</span>
+          </div>
+          <p>
+            Permite diferenciar céus rurais verdadeiramente escuros (Bortle 1–2) de áreas suburbanas ou urbanas (Bortle 6–9), dando contexto real ao brilho aparente de nebulosas e galáxias registradas.
+          </p>
+        </article>
+
+        <article class="spec-card">
+          <div class="spec-head">
+            <h3>Estabilidade Atmosférica (Seeing)</h3>
+            <span class="spec-code">ESCALA 1/5 A 5/5</span>
+          </div>
+          <p>
+            Documenta a turbulência térmica da atmosfera no instante da sessão — parâmetro decisivo para avaliar a nitidez em observações planetárias, lunares e separação de estrelas duplas.
+          </p>
+        </article>
+
+        <article class="spec-card">
+          <div class="spec-head">
+            <h3>Coordenadas Equatoriais (Época J2000)</h3>
+            <span class="spec-code">RA · DEC</span>
+          </div>
+          <p>
+            Cada ficha do catálogo aceita Ascensão Reta (horas, minutos e segundos) e Declinação (graus, minutos e segundos de arco), mantendo compatibilidade com cartas celestes e montagens GoTo.
+          </p>
+        </article>
+
+        <article class="spec-card">
+          <div class="spec-head">
+            <h3>Cálculo Óptico Automático</h3>
+            <span class="spec-code">f/ · AMPLIAÇÃO</span>
+          </div>
+          <p>
+            Ao combinar a distância focal do telescópio com a abertura e a ocular utilizada, o painel calcula automaticamente a razão focal (f/) e o poder de aumento (x) da configuração.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: FILOSOFIA ZERO-STATE & FICHA DO SISTEMA -->
+    <section class="philosophy-split" id="especificacoes">
+      <article class="philosophy-box">
+        <span class="section-eyebrow">FILOSOFIA DE DADOS</span>
+        <h2>Por que o Bellatrix abre completamente zerado?</h2>
+        <p>
+          Sistemas de demonstração cheios de registros falsos obrigam o usuário a apagar dezenas de exemplos antes de começar a trabalhar de verdade. No Bellatrix, o painel inicia limpo desde o primeiro acesso.
+        </p>
+        <p>
+          Cada sessão contabilizada, cada astro listado no catálogo e cada equipamento salvo pertence exclusivamente à sua história sob o céu — armazenado localmente no seu dispositivo e pronto para exportação sempre que você precisar.
+        </p>
+      </article>
+
+      <aside class="checklist-panel">
+        <div class="checklist-row">
+          <span>Estado Inicial da Base</span>
+          <strong>00 Registros (Limpo)</strong>
+        </div>
+        <div class="checklist-row">
+          <span>Referência de Horário</span>
+          <strong>Brasília (BRT / UTC-3)</strong>
+        </div>
+        <div class="checklist-row">
+          <span>Catálogos Suportados</span>
+          <strong>Messier · NGC · IC · Solar</strong>
+        </div>
+        <div class="checklist-row">
+          <span>Formatos de Exportação</span>
+          <strong>Planilha .CSV &amp; Backup .JSON</strong>
+        </div>
+        <div class="checklist-row">
+          <span>Armazenamento</span>
+          <strong>Local &amp; Privado no Navegador</strong>
+        </div>
+        <div class="checklist-row">
+          <span>Interação &amp; Operação</span>
+          <strong>100% Concentrada no Dashboard</strong>
+        </div>
+      </aside>
+    </section>
+
+    <!-- BANNER FINAL -->
+    <section class="cta-banner">
+      <div>
+        <h2>Pronto para iniciar seu arquivo celeste?</h2>
+        <p>
+          Entre agora no painel do Bellatrix, cadastre seus equipamentos ópticos e comece a documentar suas noites de observação com clareza e precisão.
+        </p>
+      </div>
+      <a href="dashboard.html" class="btn-gold">Entrar no Dashboard →</a>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="footer-brand">BELLATRIX</div>
+    <div class="footer-meta">Arquivo Astronômico &amp; Diário de Observação · Horário Oficial de Brasília</div>
+    <div class="footer-links">
+      <a href="#painel">Módulos</a>
+      <a href="#fluxo">Como Funciona</a>
+      <a href="#padroes">Padrões</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+  </footer>
+
+  <!-- RELÓGIO OFICIAL DE BRASÍLIA (AMERICA/SAO_PAULO) -->
+  <script>
+    (function () {
+      const navTimeEl = document.getElementById("navBrtTime");
+      const heroTimeEl = document.getElementById("heroBrtTime");
+      const heroDateEl = document.getElementById("heroBrtDate");
+
+      const timeFormatter = new Intl.DateTimeFormat("pt-BR", {
+        timeZone: "America/Sao_Paulo",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+
+      const dateFormatter = new Intl.DateTimeFormat("pt-BR", {
+        timeZone: "America/Sao_Paulo",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+
+      function updateBrasiliaClock() {
+        const now = new Date();
+        const formattedTime = timeFormatter.format(now);
+        const formattedDate = dateFormatter.format(now);
+
+        if (navTimeEl) navTimeEl.textContent = formattedTime;
+        if (heroTimeEl) heroTimeEl.textContent = formattedTime;
+        if (heroDateEl) heroDateEl.textContent = formattedDate;
+      }
+
+      updateBrasiliaClock();
+      setInterval(updateBrasiliaClock, 1000);
+    })();
+  </script>
+</body>
+</html>
